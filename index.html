@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TFE 1 · EL · Felder und Sensoren – Video-Lernpfad</title>
+<style>
+:root{--rot:#C62828;--akz:#ad1457;--dunkel:#222;--grau:#666;--hell:#f5f5f5;--gruen:#2e7d32;--blau:#1565c0;}
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,Helvetica,sans-serif;color:var(--dunkel);background:#fafafa;line-height:1.45}
+header{display:flex;align-items:center;gap:18px;padding:14px 22px;background:#fff;border-bottom:3px solid var(--rot)}
+header img{height:58px}
+header .t small{color:var(--rot);font-weight:bold;font-size:.8rem;display:block}
+header h1{margin:2px 0 0;font-size:1.35rem}
+main{max-width:1080px;margin:0 auto;padding:18px}
+.intro{background:#fff;border-left:5px solid var(--akz);padding:12px 16px;margin-bottom:18px}
+.ki{background:#fff8e1;border:1px solid #ffe082;border-radius:8px;padding:8px 12px;font-size:.85rem;margin:10px 0}
+.board{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.layout-karte .board{grid-template-columns:repeat(4,1fr)}
+.layout-kanban .board{grid-template-columns:repeat(4,1fr)}
+@media(max-width:860px){.board,.layout-karte .board,.layout-kanban .board{grid-template-columns:1fr}}
+.st{background:#fff;border:2px solid #ddd;border-radius:14px;padding:16px 14px 30px;position:relative;min-height:170px}
+.layout-karte .st{border-radius:50% 50% 14px 14px / 30px 30px 14px 14px}
+.layout-pass .st{border-style:dashed}
+.layout-mappe .st{border-radius:4px 14px 14px 14px;border-top:10px solid var(--akz)}
+.layout-laborbuch .st{background:repeating-linear-gradient(#fff,#fff 23px,#e3f2fd 24px)}
+.st h2{margin:0 0 6px;font-size:1.05rem}
+.st .nr{position:absolute;top:-13px;left:14px;background:var(--akz);color:#fff;border-radius:50%;min-width:28px;height:28px;padding:0 6px;display:flex;align-items:center;justify-content:center;font-weight:bold}
+.st .tag{position:absolute;top:-11px;right:12px;background:#fff;border:1px solid var(--akz);color:var(--akz);border-radius:10px;font-size:.72rem;padding:1px 8px}
+.st.locked{opacity:.5;filter:grayscale(1)}
+.st.locked a,.st.locked button,.st.locked input{pointer-events:none}
+.st.locked::after{content:"🔒 gesperrt – erst den Test davor bestehen";position:absolute;bottom:8px;left:14px;font-size:.78rem;color:var(--grau)}
+.st.done{border-color:var(--gruen)}
+.st ul{margin:6px 0 0;padding-left:18px}
+.st a{color:var(--blau)}
+.badge{display:inline-block;font-size:.75rem;padding:2px 8px;border-radius:10px;background:var(--hell);margin-top:6px}
+.badge.ok{background:#e8f5e9;color:var(--gruen);font-weight:bold}
+.stempel{display:block;margin-top:8px;font-size:.85rem}
+button{background:var(--akz);color:#fff;border:0;border-radius:8px;padding:8px 14px;font-size:.95rem;cursor:pointer;margin:2px 0}
+button.sek{background:#555}
+#quiz{display:none;background:#fff;border:2px solid var(--akz);border-radius:14px;padding:18px;margin-top:18px}
+.frage{border-bottom:1px solid #eee;padding:10px 0}
+.frage label{display:block;margin:3px 0;cursor:pointer}
+.fb{margin-top:6px;font-size:.9rem;padding:6px 10px;border-radius:6px;display:none}
+.fb.r{background:#e8f5e9;display:block}.fb.f{background:#ffebee;display:block}
+.koord{font-size:.75rem;color:var(--grau)}
+table.ausw,table.t{border-collapse:collapse;margin-top:10px}
+table.ausw td,table.ausw th,table.t td,table.t th{border:1px solid #ccc;padding:4px 10px;font-size:.9rem;text-align:left}
+input[type=text]{width:130px;padding:4px}
+.extra{background:#fff;border:1px solid #ddd;border-radius:14px;padding:14px 18px;margin-top:18px}
+footer{max-width:1080px;margin:20px auto;padding:8px 18px;border-top:1px solid #ccc;color:var(--grau);font-size:.75rem;display:flex;justify-content:space-between}
+.layout-video .board{grid-template-columns:1fr}.zwei{display:grid;grid-template-columns:1fr 1fr;gap:14px}@media(max-width:800px){.zwei{grid-template-columns:1fr}}.vid video{width:100%;margin-top:6px;border-radius:6px;background:#000}.vhin{display:none;font-size:.85rem;color:#666;background:#fce4ec;padding:6px 8px;border-radius:6px}.ph{font-weight:bold;color:var(--akz);margin:8px 0 2px}.anim{background:#fafafa;border:1px solid #ddd;border-radius:8px;padding:8px}.anim canvas{width:100%;max-width:460px;display:block;margin:6px 0;background:#fff;border:1px solid #eee}.anim label{display:block;font-size:.85rem}.anim span{font-size:.85rem}</style>
+</head>
+<body class="layout-video">
+<header>
+  <img src="logo_technikerschule.jpg" alt="Logo Technikerschule Bayreuth – Fahrzeugtechnik und Elektromobilität">
+  <div class="t"><small>EL · LG 2 · TFE 1</small><h1>MagnoSens: Welcher Sensor für das Getriebe? – Video-Lernpfad</h1></div>
+</header>
+<main>
+<div class="intro"><b>Ihr Auftrag:</b> Die AgriDrive AG braucht einen Drehzahlsensor, der auch Stillstand erkennt, und einen Füllstandssensor ohne bewegliche Teile. Sie erarbeiten die Felder, die in Sensoren stecken – <b>vor</b> jeder Woche mit Video, Animation und Vorab-Quiz, <b>in</b> der Schule mit Übungsmappe und Labor. Ergebnis: technische Sensorbewertung. Fortschritt wird nur in diesem Browser gespeichert.</div>
+<div class="ki"><b>Hinweis zu KI-Werkzeugen:</b> Geben Sie in KI-Werkzeugen keine personenbezogenen Daten ein (Namen, Fotos von Personen, Noten). Prüfen Sie jede KI-Antwort mit Infoblatt, Tabellenbuch oder Messung – die Verantwortung für Ihr Ergebnis bleibt bei Ihnen.</div>
+<div class="board">
+<div class="st" id="s0"><div class="nr">0</div><div class="tag">Start</div><h2>Die Kundenanfrage</h2><ul><li><a target="_blank" rel="noopener" href="pdf/210_EL_Leitsituation-Sensor_27.pdf">Leitsituation MagnoSens / AgriDrive</a></li><li><a target="_blank" rel="noopener" href="pdf/290_EL_Hilfekarten_27.pdf">Hilfekarten H1–H10</a></li></ul><p>So funktioniert der Lernpfad: Vor jeder Woche Video und Animation ansehen, Leitfragen notieren, <b>Vorab-Quiz</b> bestehen (ab 80 %) – dann wird die nächste Woche frei. Teamarbeit: <a target="_blank" rel="noopener" href="https://bs1-et.github.io/BS1-Methoden/#teamarbeit">Methodenblatt</a></p></div>
+<div class="st" id="w13"><div class="nr">13</div><div class="tag">Woche 13</div><h2>Elektrisches Feld und Kondensator</h2><div class="zwei"><div><p class="ph">🏠 Zu Hause – vor der Stunde</p><div class="vid"><b>▶ Lernvideo 1: Elektrisches Feld und Kondensator</b><video controls preload="metadata" src="video/video1.mp4" onerror="this.style.display='none';this.nextElementSibling.style.display='block'"></video><p class="vhin">Das Video wird von Ihrer Lehrkraft bereitgestellt (hier oder in Teams). Bis dahin: Animation unten und Infoblatt.</p></div><ul><li><a target="_blank" rel="noopener" href="pdf/220_EL_Infoblatt-Elektrisches-Feld-Kondensator_27.pdf">Infoblatt elektrisches Feld, Kondensator</a></li></ul></div><div><div class="anim"><b>Animation: kapazitiver Füllstandssensor</b><canvas id="cv1" width="460" height="200"></canvas><label>Füllhöhe x: <input type="range" id="x1" min="0" max="300" value="150"> <span id="o1"></span></label></div><p class="ph">🏫 In der Schule</p><ul><li><a target="_blank" rel="noopener" href="pdf/221_EL_Uebungsmappe-1-Kondensator_27.pdf">Übungsmappe Teil 1 (Füllstandssensor)</a></li></ul></div></div><p><button onclick="starte('t13')">Vorab-Quiz Woche 13</button></p><span class="badge" id="b_t13">noch nicht bestanden</span><label class="stempel"><input type="checkbox" id="c_w13" onchange="stempel('w13')"> Übungsmappe Teil 1 abgezeichnet</label></div>
+<div class="st locked" id="w14"><div class="nr">14</div><div class="tag">Woche 14</div><h2>Kondensator laden und entladen</h2><div class="zwei"><div><p class="ph">🏠 Zu Hause – vor der Stunde</p><div class="vid"><b>▶ Lernvideo 2: Laden und Entladen</b><video controls preload="metadata" src="video/video2.mp4" onerror="this.style.display='none';this.nextElementSibling.style.display='block'"></video><p class="vhin">Das Video wird von Ihrer Lehrkraft bereitgestellt (hier oder in Teams). Bis dahin: Animation unten und Infoblatt.</p></div><ul><li><a target="_blank" rel="noopener" href="pdf/230_EL_Infoblatt-Laden-Entladen_27.pdf">Infoblatt Laden und Entladen</a></li></ul></div><div><div class="anim"><b>Animation: RC-Glied laden</b><canvas id="cv2" width="460" height="200"></canvas><label>R: <input type="range" id="r2" min="1" max="47" value="10"> <span id="or2"></span></label><label>C: <input type="range" id="c2" min="1" max="47" value="10"> <span id="oc2"></span></label><span id="o2"></span></div><p class="ph">🏫 In der Schule</p><ul><li><a target="_blank" rel="noopener" href="pdf/231_EL_Labor-RC-Zwischenkreis_27.pdf">Labor RC-Glied und HV-Zwischenkreis</a></li></ul></div></div><p><button onclick="starte('t14')">Vorab-Quiz Woche 14</button></p><span class="badge" id="b_t14">noch nicht bestanden</span><label class="stempel"><input type="checkbox" id="c_w14" onchange="stempel('w14')"> Messkurven abgenommen</label></div>
+<div class="st locked" id="w15"><div class="nr">15</div><div class="tag">Woche 15</div><h2>Magnetfeld und Relais</h2><div class="zwei"><div><p class="ph">🏠 Zu Hause – vor der Stunde</p><div class="vid"><b>▶ Lernvideo 3: Magnetisches Feld und Relais</b><video controls preload="metadata" src="video/video3.mp4" onerror="this.style.display='none';this.nextElementSibling.style.display='block'"></video><p class="vhin">Das Video wird von Ihrer Lehrkraft bereitgestellt (hier oder in Teams). Bis dahin: Animation unten und Infoblatt.</p></div><ul><li><a target="_blank" rel="noopener" href="pdf/240_EL_Infoblatt-Magnetfeld-Relais_27.pdf">Infoblatt Magnetfeld, Relais</a></li></ul></div><div><div class="anim"><b>Animation: Relais – Strom und Luftspalt</b><canvas id="cv3" width="460" height="200"></canvas><label>Spulenstrom I: <input type="range" id="i3" min="0" max="100" value="75"> <span id="oi3"></span></label><label>Luftspalt δ: <input type="range" id="d3" min="1" max="10" value="5"> <span id="od3"></span></label><span id="o3"></span></div><p class="ph">🏫 In der Schule</p><ul><li><a target="_blank" rel="noopener" href="pdf/241_EL_Uebungsmappe-2-Relais_27.pdf">Übungsmappe Teil 2 (Relais-Modul)</a></li></ul></div></div><p><button onclick="starte('t15')">Vorab-Quiz Woche 15</button></p><span class="badge" id="b_t15">noch nicht bestanden</span><label class="stempel"><input type="checkbox" id="c_w15" onchange="stempel('w15')"> Relais-Prüfung abgezeichnet</label></div>
+<div class="st locked" id="w16"><div class="nr">16</div><div class="tag">Woche 16</div><h2>Induktion und Drehzahlgeber</h2><div class="zwei"><div><p class="ph">🏠 Zu Hause – vor der Stunde</p><div class="vid"><b>▶ Lernvideo 4: Induktion</b><video controls preload="metadata" src="video/video4.mp4" onerror="this.style.display='none';this.nextElementSibling.style.display='block'"></video><p class="vhin">Das Video wird von Ihrer Lehrkraft bereitgestellt (hier oder in Teams). Bis dahin: Animation unten und Infoblatt.</p></div><ul><li><a target="_blank" rel="noopener" href="pdf/250_EL_Infoblatt-Induktion_27.pdf">Infoblatt Induktion, Freilaufdiode</a></li></ul></div><div><div class="anim"><b>Animation: passiver Drehzahlgeber</b><canvas id="cv4" width="460" height="200"></canvas><label>Drehzahl n: <input type="range" id="n4" min="0" max="3000" step="10" value="600"> <span id="on4"></span></label><span id="o4"></span></div><p class="ph">🏫 In der Schule</p><ul><li><a target="_blank" rel="noopener" href="pdf/251_EL_Labor-Spule-Induktivgeber_27.pdf">Labor Spule und Analyse Induktivgeber</a></li></ul></div></div><p><button onclick="starte('t16')">Vorab-Quiz Woche 16</button></p><span class="badge" id="b_t16">noch nicht bestanden</span><label class="stempel"><input type="checkbox" id="c_w16" onchange="stempel('w16')"> Labor abgenommen</label></div>
+<div class="st locked" id="w17"><div class="nr">17</div><div class="tag">Woche 17</div><h2>Hall-Effekt und Sensorbewertung</h2><div class="zwei"><div><p class="ph">🏠 Zu Hause – vor der Stunde</p><div class="vid"><b>▶ Lernvideo 5: Kraft im Magnetfeld, Hall-Effekt</b><video controls preload="metadata" src="video/video5.mp4" onerror="this.style.display='none';this.nextElementSibling.style.display='block'"></video><p class="vhin">Das Video wird von Ihrer Lehrkraft bereitgestellt (hier oder in Teams). Bis dahin: Animation unten und Infoblatt.</p></div><ul><li><a target="_blank" rel="noopener" href="pdf/260_EL_Infoblatt-Hall-Effekt_27.pdf">Infoblatt Hall-Effekt, aktive Sensoren</a></li></ul></div><div><div class="anim"><b>Animation: aktiver Hall-Sensor am selben Impulsrad</b><canvas id="cv5" width="460" height="200"></canvas><label>Drehzahl n: <input type="range" id="n5" min="0" max="3000" step="10" value="0"> <span id="on5"></span></label><span id="o5"></span></div><p class="ph">🏫 In der Schule</p><ul><li><a target="_blank" rel="noopener" href="pdf/261_EL_Hall-Labor-Sensorbewertung_27.pdf">Hall-Labor und Sensorbewertung (Handlungsprodukt)</a></li><li><a target="_blank" rel="noopener" href="pdf/285_EL_Lernkarten_27.pdf">Lernkarten zur Schulaufgabe</a></li><li><a target="_blank" rel="noopener" href="pdf/291_EL_Punktmatrix_27.pdf">Punktmatrix</a></li></ul><p>Reflexion: <a target="_blank" rel="noopener" href="https://bs1-et.github.io/BS1-Methoden/#selbstreflexion">Selbstreflexion</a></p></div></div><p><button onclick="starte('t17')">Vorab-Quiz Woche 17</button></p><span class="badge" id="b_t17">noch nicht bestanden</span><label class="stempel"><input type="checkbox" id="c_w17" onchange="stempel('w17')"> Stellungnahme an AgriDrive abgegeben</label></div>
+</div>
+<div id="quiz"></div>
+
+</main>
+<footer><span>EL · LG 2 · Felder und Sensoren · Video-Lernpfad · zu LS EL 3</span><span>TFE1_EL_index-28</span></footer>
+<script>
+const K="tfe1el3_", TESTS={"t13": {"titel": "Vorab-Quiz Woche 13 – Feld und Kondensator", "gate": true, "fragen": [{"k": "IA3", "t": "Zwei Platten im Abstand 1 mm liegen an 230 V. Feldstärke in kV/m?", "num": 230, "tol": 1, "u": "kV/m", "e": "E = U/d = 230 V / 0,001 m = 230 kV/m."}, {"k": "IA2", "t": "Was passiert mit C, wenn die Plattenfläche verdoppelt wird?", "o": ["halbiert sich", "bleibt gleich", "verdoppelt sich", "vervierfacht sich"], "r": [2], "e": "C ist proportional zu A."}, {"k": "IA3", "t": "C = 470 µF an 12 V. Ladung in mC?", "num": 5.64, "tol": 0.05, "u": "mC", "e": "Q = C · U = 5,64 mC."}, {"k": "IA3", "t": "22 µF und 33 µF parallel. Gesamtkapazität in µF?", "num": 55, "tol": 0.1, "u": "µF", "e": "Parallel: Summe."}, {"k": "IA1", "t": "Welches Dielektrikum hat die größte Permittivitätszahl?", "o": ["Luft", "Diesel", "Wasser", "Polypropylen"], "r": [2], "e": "Wasser ε_r ≈ 81 – deshalb stört Wasser im Tank den kapazitiven Sensor."}]}, "t14": {"titel": "Vorab-Quiz Woche 14 – Laden und Entladen", "gate": true, "fragen": [{"k": "IA3", "t": "R = 22 kΩ, C = 47 µF. Zeitkonstante in s?", "num": 1.034, "tol": 0.01, "u": "s", "e": "τ = R · C = 1,034 s."}, {"k": "IA2", "t": "Wie viel Prozent der Endspannung hat ein Kondensator nach 5 τ?", "o": ["63 %", "86 %", "95 %", "über 99 %"], "r": [3], "e": "Nach 5 τ gilt er als voll."}, {"k": "IA3", "t": "Ladung über 1 kΩ an 10 V. Anfangsstrom in mA?", "num": 10, "tol": 0.1, "u": "mA", "e": "Leerer Kondensator wirkt wie Kurzschluss: I = U/R."}, {"k": "IA3", "t": "Energie in 1000 µF bei 400 V in J?", "num": 80, "tol": 0.5, "u": "J", "e": "W = ½ · C · U² = 80 J."}, {"k": "IIC3", "t": "Darf man am HV-Umrichter sofort nach dem Ziehen des Service-Steckers arbeiten?", "o": ["ja", "nein – Entladezeit abwarten und Spannungsfreiheit feststellen"], "r": [1], "e": "Der Zwischenkreis bleibt geladen."}]}, "t15": {"titel": "Vorab-Quiz Woche 15 – Magnetfeld", "gate": true, "fragen": [{"k": "IA3", "t": "Spule N = 400, I = 0,5 A. Durchflutung in A?", "num": 200, "tol": 1, "u": "A", "e": "Θ = I · N."}, {"k": "IA1", "t": "Einheit des magnetischen Flusses?", "o": ["Tesla", "Weber (Vs)", "Henry", "A/m"], "r": [1], "e": "Φ in Wb = Vs."}, {"k": "IA2", "t": "Was bedeutet Sättigung?", "o": ["Spule ist heiß", "Eisen verstärkt bei mehr Strom kaum noch", "Feld ist null", "Remanenz"], "r": [1], "e": "Ab ca. 1,5–2 T steigt B kaum noch."}, {"k": "IA3", "t": "Luftspalt 1 mm, Θ = 400 A. B im Spalt in T (Eisen vernachlässigt)?", "num": 0.503, "tol": 0.01, "u": "T", "e": "B = µ₀ · Θ/δ = 0,503 T."}, {"k": "IA2", "t": "Warum ist die Abfallspannung eines Relais kleiner als die Anzugsspannung?", "o": ["wegen der Feder", "angezogener Anker: kleiner Luftspalt, weniger Θ nötig", "Kontakt verschweißt"], "r": [1], "e": "B ≈ µ₀Θ/δ."}]}, "t16": {"titel": "Vorab-Quiz Woche 16 – Induktion", "gate": true, "fragen": [{"k": "IA3", "t": "N = 200, ΔΦ = 0,5 mWb in 10 ms. Induzierte Spannung in V?", "num": 10, "tol": 0.1, "u": "V", "e": "u = N · ΔΦ/Δt = 10 V."}, {"k": "IA3", "t": "Impulsrad 36 Zähne, 1500 1/min. Signalfrequenz in Hz?", "num": 900, "tol": 1, "u": "Hz", "e": "f = z · n/60 = 900 Hz."}, {"k": "IA2", "t": "Was liefert ein passiver Induktivgeber bei Stillstand?", "o": ["Gleichspannung", "kein Signal", "Rechteck"], "r": [1], "e": "Keine Flussänderung → keine Spannung."}, {"k": "IA3", "t": "L = 0,1 H, R = 50 Ω. Zeitkonstante in ms?", "num": 2, "tol": 0.05, "u": "ms", "e": "τ = L/R = 2 ms."}, {"k": "IB2", "t": "Wozu dient die Freilaufdiode?", "o": ["schnelleres Einschalten", "begrenzt die Abschaltspannung der Spule", "Verpolschutz der Batterie"], "r": [1], "e": "Sie übernimmt den Spulenstrom beim Abschalten."}]}, "t17": {"titel": "Vorab-Quiz Woche 17 – Kraft und Hall-Effekt", "gate": true, "fragen": [{"k": "IA3", "t": "B = 1 T, I = 5 A, l = 0,1 m, ein Leiter. Kraft in N?", "num": 0.5, "tol": 0.01, "u": "N", "e": "F = B · I · l = 0,5 N."}, {"k": "IA2", "t": "Ein Hall-Sensor misst …", "o": ["nur die Änderung von B", "die Flussdichte B selbst", "den Strom im Sensor"], "r": [1], "e": "Deshalb funktioniert er bei Stillstand."}, {"k": "IA3", "t": "Linearer Hall: 2,5 V + 25 mV/mT. Ausgang bei −20 mT in V?", "num": 2.0, "tol": 0.01, "u": "V", "e": "2,5 V − 0,5 V = 2,0 V."}, {"k": "IC3", "t": "Welcher Sensor erkennt Zurückrollen am Hang?", "o": ["passiver Induktivgeber", "aktiver Hall-Differenzsensor", "kapazitiver Sensor"], "r": [1], "e": "Stillstand und Richtung nur aktiv."}, {"k": "IA2", "t": "Nachteil aktiver Sensoren gegenüber passiven?", "o": ["keine Drehrichtung", "brauchen Versorgungsspannung", "Amplitude hängt von n ab"], "r": [1], "e": "Elektronik braucht Versorgung und hat eine Temperaturgrenze."}]}}, ST=[{"id": "s0", "lock": null, "test": null}, {"id": "w13", "lock": null, "test": "t13"}, {"id": "w14", "lock": "t13", "test": "t14"}, {"id": "w15", "lock": "t14", "test": "t15"}, {"id": "w16", "lock": "t15", "test": "t16"}, {"id": "w17", "lock": "t16", "test": "t17"}];
+function lies(k){try{return JSON.parse(localStorage.getItem(K+k))}catch(e){return null}}
+function schreib(k,v){try{localStorage.setItem(K+k,JSON.stringify(v))}catch(e){}}
+function stand(){
+  for(const id in TESTS){const r=lies(id);const b=document.getElementById('b_'+id);if(!b)continue;
+    if(r){b.textContent=(TESTS[id].gate?(r.p>=80?'bestanden':'nicht bestanden')+' – ':'bearbeitet – ')+r.p+' %';if(!TESTS[id].gate||r.p>=80)b.classList.add('ok');}}
+  for(const s of ST){const el=document.getElementById(s.id);if(!el)continue;
+    if(s.lock){const r=lies(s.lock);if(r&&r.p>=80)el.classList.remove('locked');else el.classList.add('locked');}
+    let fertig=false;if(s.test){const r=lies(s.test);fertig=r&&(r.p>=80||!TESTS[s.test].gate);}
+    const c=document.getElementById('c_'+s.id);if(c){c.checked=!!lies('c_'+s.id);if(c.checked)fertig=true;}
+    el.classList.toggle('done',!!fertig);}
+}
+function stempel(id){schreib('c_'+id,document.getElementById('c_'+id).checked);stand();}
+function starte(id){
+  const s=ST.find(x=>x.test===id);if(s){const el=document.getElementById(s.id);if(el&&el.classList.contains('locked'))return;}
+  const T=TESTS[id],q=document.getElementById('quiz');let h='<h2>'+T.titel+'</h2>';
+  T.fragen.forEach((f,i)=>{h+='<div class="frage"><b>'+(i+1)+'. '+f.t+'</b> <span class="koord">('+f.k+')</span><br>';
+    if(f.num!==undefined)h+='<input type="text" inputmode="decimal" autocomplete="off" placeholder="Zahl, z. B. 12,5" id="f'+i+'"> '+(f.u||'');
+    else f.o.forEach((o,j)=>h+='<label><input type="'+(f.multi?'checkbox':'radio')+'" name="f'+i+'" value="'+j+'"> '+o+'</label>');
+    h+='<div class="fb" id="fb'+i+'"></div></div>';});
+  h+='<p><button onclick="werte(\''+id+'\')">Auswerten</button> <button class="sek" onclick="document.getElementById(\'quiz\').style.display=\'none\'">Schließen</button></p><div id="erg"></div>';
+  q.innerHTML=h;q.style.display='block';q.scrollIntoView({behavior:'smooth'});
+}
+function werte(id){
+  const T=TESTS[id];let ok=0;const k={};
+  T.fragen.forEach((f,i)=>{let r;
+    if(f.num!==undefined){const v=parseFloat((document.getElementById('f'+i).value||'').replace(',','.'));r=!isNaN(v)&&Math.abs(v-f.num)<=f.tol;}
+    else{const sel=[...document.querySelectorAll('input[name=f'+i+']:checked')].map(x=>+x.value).sort().join();r=sel===f.r.slice().sort().join();}
+    if(r)ok++;k[f.k]=k[f.k]||[0,0];k[f.k][1]++;if(r)k[f.k][0]++;
+    const fb=document.getElementById('fb'+i);fb.className='fb '+(r?'r':'f');fb.textContent=(r?'Richtig. ':'Nicht richtig. ')+f.e;});
+  const p=Math.round(ok/T.fragen.length*100);const alt=lies(id);if(!alt||p>=alt.p)schreib(id,{p:p,t:Date.now()});
+  let h='<p><b>Ergebnis: '+ok+' von '+T.fragen.length+' ('+p+' %)'+(T.gate?(p>=80?' – bestanden.':' – noch nicht bestanden. Fehler nacharbeiten und erneut versuchen.'):'')+'</b></p>';
+  h+='<table class="ausw"><tr><th>Koordinate</th><th>richtig</th></tr>';for(const x in k)h+='<tr><td>'+x+'</td><td>'+k[x][0]+' / '+k[x][1]+'</td></tr>';h+='</table>';
+  document.getElementById('erg').innerHTML=h;stand();
+}
+
+function cx(id){const c=document.getElementById(id);return [c,c.getContext('2d')];}
+function ax(g,w,h){g.clearRect(0,0,w,h);g.strokeStyle='#999';g.lineWidth=1;g.beginPath();g.moveTo(40,10);g.lineTo(40,h-25);g.lineTo(w-10,h-25);g.stroke();g.fillStyle='#333';g.font='11px Arial';}
+const kom=v=>String(v).replace('.',',');
+// 1 Füllstand
+function a1(){const [c,g]=cx('cv1');const x=+document.getElementById('x1').value;const C=26.6*(1+1.1*x/300);
+ g.clearRect(0,0,460,200);g.strokeStyle='#000';g.strokeRect(30,20,140,160);g.fillStyle='#ffe082';const hh=160*x/300;g.fillRect(31,180-hh,138,hh);
+ g.fillStyle='#555';g.fillRect(90,30,5,145);g.fillRect(105,30,5,145);
+ g.fillStyle='#1565c0';g.font='bold 22px Arial';g.fillText('C = '+kom(C.toFixed(1))+' pF',210,90);g.font='13px Arial';g.fillStyle='#333';
+ g.fillText('leer 26,6 pF … voll 55,8 pF (linear)',210,120);g.fillText('Diesel ε_r ≈ 2,1',210,145);
+ document.getElementById('o1').textContent=x+' mm';}
+// 2 RC
+function a2(){const [c,g]=cx('cv2');const R=+document.getElementById('r2').value,C=+document.getElementById('c2').value;const tau=R*C/1000;
+ ax(g,460,200);g.fillText('u_C in V',4,14);g.fillText('t in s (0 … 2 s)',360,195);
+ g.strokeStyle='#ad1457';g.lineWidth=2;g.beginPath();for(let i=0;i<=400;i++){const t=i/200;const u=10*(1-Math.exp(-t/tau));const X=40+i*1.02,Y=175-u*15;i?g.lineTo(X,Y):g.moveTo(X,Y);}g.stroke();
+ g.strokeStyle='#999';g.setLineDash([4,4]);g.beginPath();g.moveTo(40,175-6.32*15);g.lineTo(450,175-6.32*15);g.stroke();
+ if(tau<=2){const X=40+tau*200*1.02;g.beginPath();g.moveTo(X,20);g.lineTo(X,175);g.stroke();g.fillText('τ',X+3,30);}g.setLineDash([]);g.fillText('63 %',415,175-6.32*15-4);
+ document.getElementById('or2').textContent=R+' kΩ';document.getElementById('oc2').textContent=C+' µF';
+ document.getElementById('o2').textContent='τ = R · C = '+kom(tau.toFixed(3))+' s · 5 τ = '+kom((5*tau).toFixed(2))+' s';}
+// 3 Relais
+function a3(){const [c,g]=cx('cv3');const I=+document.getElementById('i3').value/1000,d=+document.getElementById('d3').value/10;const B=4e-7*Math.PI*2000*I/(d/1000);
+ g.clearRect(0,0,460,200);g.fillStyle='#9e9e9e';g.fillRect(20,150,180,20);g.fillRect(20,40,20,130);g.fillRect(100,70,30,80);
+ const ay=70-d*12;g.fillStyle='#757575';g.fillRect(40,ay-14,150,14);g.fillStyle='#e65100';for(let k=0;k<6;k++)g.fillRect(90,80+k*11,50,8);
+ const an=B>=0.3;g.fillStyle=an?'#2e7d32':'#c62828';g.font='bold 18px Arial';g.fillText('B = '+kom(B.toFixed(3))+' T',230,70);
+ g.font='13px Arial';g.fillText(an?'≥ 0,3 T: Relais zieht an':'< 0,3 T: Relais zieht nicht an',230,100);g.fillStyle='#333';g.fillText('N = 2000, B ≈ µ₀ · I · N / δ',230,130);
+ document.getElementById('oi3').textContent=Math.round(I*1000)+' mA';document.getElementById('od3').textContent=kom(d.toFixed(1))+' mm';document.getElementById('o3').textContent='';}
+// 4 Induktivgeber und 5 Hall (animiert)
+let ph=0,last=0;
+function rad(g,x,y,r,rot){g.save();g.translate(x,y);g.rotate(rot);g.fillStyle='#9e9e9e';for(let k=0;k<12;k++){g.rotate(Math.PI/6);g.fillRect(-5,-r-8,10,10);}g.beginPath();g.arc(0,0,r,0,7);g.fill();g.fillStyle='#fff';g.beginPath();g.arc(0,0,6,0,7);g.fill();g.restore();}
+
+function a45(ts){const dt=last?(ts-last)/1000:0;last=ts;
+ const n4=+document.getElementById('n4').value,n5=+document.getElementById('n5').value;
+ // Geber
+ {const [c,g]=cx('cv4');ax(g,460,200);const amp=36*n4/3000;g.fillText('u (Prinzip)',4,14);
+  rad(g,70,120,32,(window.r4=(window.r4||0)+dt*n4/60*2*Math.PI*0.2));g.fillStyle='#e65100';g.fillRect(62,50,16,26);
+  g.strokeStyle='#ad1457';g.lineWidth=2;g.beginPath();window.p4=(window.p4||0)+dt*n4/300;
+  for(let i=0;i<=300;i++){const u=(amp/36)*Math.sin(i/300*2*Math.PI*3+window.p4*2*Math.PI);const X=150+i,Y=100-u*70;i?g.lineTo(X,Y):g.moveTo(X,Y);}g.stroke();
+  g.strokeStyle='#c62828';g.setLineDash([3,3]);g.beginPath();g.moveTo(150,100-0.5/36*70);g.lineTo(450,100-0.5/36*70);g.stroke();g.setLineDash([]);
+  const f=60*n4/60;document.getElementById('on4').textContent=n4+' 1/min';
+  document.getElementById('o4').innerHTML='f = '+f+' Hz · û ≈ '+kom(amp.toFixed(2))+' V · '+(amp>=0.5?'<b style="color:#2e7d32">Signal erkannt</b>':'<b style="color:#c62828">unter 0,5 V – kein Signal</b>');}
+ // Hall
+ {const [c,g]=cx('cv5');ax(g,460,200);g.fillText('Ausgang',4,14);
+  window.r5=(window.r5||0)+dt*n5/60*2*Math.PI*0.2;rad(g,70,120,32,window.r5);g.fillStyle='#1565c0';g.fillRect(62,50,16,26);
+  window.p5=(window.p5||0)+dt*n5/300;g.strokeStyle='#1565c0';g.lineWidth=2;g.beginPath();
+  for(let i=0;i<=300;i++){const s=Math.sin(i/300*2*Math.PI*3+window.p5*2*Math.PI)>0?1:0;const X=150+i,Y=150-s*90;i?g.lineTo(X,Y):g.moveTo(X,Y);}g.stroke();
+  document.getElementById('on5').textContent=n5+' 1/min';
+  document.getElementById('o5').innerHTML='Rechtecksignal mit konstanter Höhe – '+(n5===0?'<b style="color:#2e7d32">auch bei Stillstand: Pegel zeigt Zahn oder Lücke</b>':'Höhe unabhängig von der Drehzahl');}
+ requestAnimationFrame(a45);}
+['x1'].forEach(i=>document.getElementById(i).addEventListener('input',a1));
+['r2','c2'].forEach(i=>document.getElementById(i).addEventListener('input',a2));
+['i3','d3'].forEach(i=>document.getElementById(i).addEventListener('input',a3));
+a1();a2();a3();requestAnimationFrame(a45);
+
+stand();
+</script>
+</body>
+</html>
